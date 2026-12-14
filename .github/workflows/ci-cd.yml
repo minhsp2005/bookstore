@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -20,10 +20,10 @@ jobs:
       - name: Kiem tra cu phap PHP
         run: find . -name "*.php" -exec php -l {} +
 
-      - name: Dong goi ban deploy len GitHub Artifact
-        uses: actions/upload-artifact@v4
+      - name: Deploy len InfinityFree
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          name: bookstore-build
-          path: |
-            *.php
-            **/*.php
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: /htdocs/
