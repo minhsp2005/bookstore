@@ -1,0 +1,29 @@
+name: CI/CD Bookstore
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Kiem tra cu phap PHP
+        run: find . -name "*.php" -exec php -l {} +
+
+      - name: Dong goi ban deploy len GitHub Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bookstore-build
+          path: |
+            *.php
+            **/*.php
